@@ -54,8 +54,10 @@
         "product_mb9cba": {
           "type": "product",
           "settings": {
-            "product": "",
-            "hook_offset": 0
+            "product": "zip-up-heavyweight-fleece",
+            "hook_offset": 11,
+            "custom_side_image": "shopify://shop_images/zipper-hoodie-side.webp",
+            "custom_front_image": "shopify://shop_images/zipper-hoodie-front.webp"
           }
         },
         "product_gGCLjj": {
