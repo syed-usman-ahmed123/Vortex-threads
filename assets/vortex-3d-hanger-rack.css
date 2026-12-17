@@ -1,0 +1,308 @@
+.rack-section,
+.rack-section * {
+  box-sizing: border-box;
+}
+
+.rack-section {
+  width: 100%;
+  margin: 60px 0;
+  padding: 20px 0;
+  text-align: center;
+  background-color: var(--vortex-white);
+  color: #111827;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Rack Container */
+.rack-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 12px;
+  perspective: 1200px;
+}
+
+.rack-rod {
+  position: relative;
+  width: 100%;
+  height: 28px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.rack-rod svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.rod-cap {
+  position: absolute;
+  top: 4px;
+  width: 14px;
+  height: 20px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #4e4b3f 0%, #9b9784 30%, #7C7865 65%, #3e3c32 100%);
+  box-shadow: 0 3px 5px rgba(31, 30, 24, 0.25);
+  z-index: 6;
+}
+
+.rod-cap--left {
+  left: 0;
+}
+
+.rod-cap--right {
+  right: 0;
+}
+
+/* Clothes Container */
+.clothes-track {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  position: relative;
+  margin-top: -52px;
+  z-index: 6;
+  padding: 0 20px 40px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.clothes-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .clothes-track {
+    justify-content: center;
+  }
+}
+
+/* Individual Hanger Slot */
+.cloth-item {
+  position: relative;
+  width: 105px;
+  height: 420px;
+  flex-shrink: 0;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  transition: width 0.3s ease-in-out;
+  transform-origin: 50% 24px;
+}
+
+.cloth-item:hover,
+.cloth-item.active {
+  width: 300px;
+  z-index: 20;
+}
+
+/* 3D Cloth Container */
+.cloth-visual {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 50% 24px;
+  transition: transform 850ms cubic-bezier(.22, .75, .2, 1);
+}
+
+.cloth-img {
+  position: absolute;
+  top: calc(var(--hook-offset, 0px) * var(--hook-scale, 1));
+  left: 50%;
+  height: 410px;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.cloth-img.side-view {
+  transform: translateX(-50%) rotateY(0deg);
+}
+
+.cloth-img.front-view {
+  transform: translateX(-50%) rotateY(180deg);
+}
+
+.cloth-item:hover .cloth-visual,
+.cloth-item.active .cloth-visual {
+  transform: rotateY(180deg);
+}
+
+/* cloth animation */
+@keyframes clothSwing {
+  0% { transform: translate(-50%, 10px) rotate(0deg); }
+  12% { transform: translate(-50%, 10px) rotate(2deg); }
+  25% { transform: translate(-50%, 10px) rotate(-1.5deg); }
+  38% { transform: translate(-50%, 10px) rotate(1.2deg); }
+  51% { transform: translate(-50%, 10px) rotate(-0.8deg); }
+  64% { transform: translate(-50%, 10px) rotate(0.5deg); }
+  77% { transform: translate(-50%, 10px) rotate(-0.25deg); }
+  90% { transform: translate(-50%, 10px) rotate(0.08deg); }
+  100% { transform: translate(-50%, 10px) rotate(0deg); }
+}
+
+@keyframes centerClothSettle {
+  0% { transform: rotate(0deg); }
+  12% { transform: rotate(2deg); }
+  25% { transform: rotate(-1.5deg); }
+  38% { transform: rotate(1.2deg); }
+  51% { transform: rotate(-0.8deg); }
+  64% { transform: rotate(0.5deg); }
+  77% { transform: rotate(-0.25deg); }
+  90% { transform: rotate(0.08deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Left Neighbor */
+@keyframes leftClothSwing {
+  0% { transform: rotate(-1deg); }
+  12% { transform: rotate(1.5deg); }
+  25% { transform: rotate(-1.2deg); }
+  38% { transform: rotate(0.9deg); }
+  51% { transform: rotate(-0.65deg); }
+  64% { transform: rotate(0.4deg); }
+  77% { transform: rotate(-0.2deg); }
+  90% { transform: rotate(0.08deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Right Neighbor */
+@keyframes rightClothSwing {
+  0% { transform: rotate(1deg); }
+  12% { transform: rotate(-1.5deg); }
+  25% { transform: rotate(1.2deg); }
+  38% { transform: rotate(-0.9deg); }
+  51% { transform: rotate(0.65deg); }
+  64% { transform: rotate(-0.4deg); }
+  77% { transform: rotate(0.2deg); }
+  90% { transform: rotate(-0.08deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.cloth-item.cloth-center-settling {
+  animation: centerClothSettle 3s linear 1;
+  transform-origin: 50% 24px;
+}
+
+.cloth-item.cloth-left-moving {
+  animation: leftClothSwing 3s linear 1;
+  transform-origin: 50% 24px;
+}
+
+.cloth-item.cloth-right-moving {
+  animation: rightClothSwing 3s linear 1;
+  transform-origin: 50% 24px;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .cloth-item:hover .front-view,
+  .cloth-item.active .front-view,
+  .cloth-item:has(+ .cloth-item:hover),
+  .cloth-item:has(+ .cloth-item.active),
+  .cloth-item:hover + .cloth-item,
+  .cloth-item.active + .cloth-item,
+  .cloth-center-moving .front-view,
+  .cloth-left-moving,
+  .cloth-right-moving,
+  .cloth-item.cloth-center-settling {
+    animation: none;
+  }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .rack-section {
+    margin: 35px 0;
+    padding: 15px 0;
+  }
+
+  .clothes-track {
+    justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin-top: -45px;
+    padding: 0 20px 35px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  .clothes-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cloth-item {
+    width: 90px;
+    height: 350px;
+  }
+
+  .cloth-img {
+    height: 300px;
+  }
+
+  .cloth-item:hover,
+  .cloth-item.active {
+    width: 230px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .rack-section {
+    margin: 25px 0;
+    padding: 10px 0;
+  }
+
+  .rack-wrapper {
+    padding-top: 8px;
+  }
+
+  .clothes-track {
+    margin-top: -40px;
+    padding: 0 15px 30px;
+  }
+
+  .cloth-item {
+    width: 76px;
+    height: 310px;
+  }
+
+  .cloth-img {
+    height: 260px;
+  }
+
+  .cloth-item:hover,
+  .cloth-item.active {
+    width: 205px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 380px) {
+  .clothes-track {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .cloth-item {
+    width: 68px;
+    height: 285px;
+  }
+
+  .cloth-img {
+    height: 235px;
+  }
+
+  .cloth-item:hover,
+  .cloth-item.active {
+    width: 185px;
+  }
+}

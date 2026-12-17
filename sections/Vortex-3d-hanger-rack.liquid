@@ -1,0 +1,180 @@
+<section
+  id="ClothRack-{{ section.id }}"
+  class="rack-section"
+  data-section-id="{{ section.id }}"
+>
+  <div class="rack-wrapper">
+    <!-- 3D Metallic Rod -->
+    <div class="rack-rod">
+      <span class="rod-cap rod-cap--left" aria-hidden="true"></span>
+
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 1440 28"
+        preserveAspectRatio="none"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="rodMetal-{{ section.id }}" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#585547" />
+            <stop offset="25%" stop-color="#a5a18e" />
+            <stop offset="40%" stop-color="#c4c0ae" />
+            <stop offset="65%" stop-color="#7C7865" />
+            <stop offset="90%" stop-color="#4e4b3f" />
+            <stop offset="100%" stop-color="#686454" />
+          </linearGradient>
+          <filter id="rodShadow-{{ section.id }}" x="-2%" y="-20%" width="104%" height="160%">
+            <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#1f1e18" flood-opacity="0.25" />
+          </filter>
+        </defs>
+
+        <g filter="url(#rodShadow-{{ section.id }})">
+          <rect x="0" y="9.5" width="1440" height="9" fill="url(#rodMetal-{{ section.id }})" />
+          <line x1="0" y1="12" x2="1440" y2="12" stroke="#d8d4c5" stroke-width="1" stroke-opacity="0.7" />
+        </g>
+      </svg>
+
+      <span class="rod-cap rod-cap--right" aria-hidden="true"></span>
+    </div>
+
+    <!-- Hanging Clothes Container -->
+    <div class="clothes-track" id="clothesTrack-{{ section.id }}">
+      {%- for block in section.blocks -%}
+        {%- assign product = block.settings.product -%}
+        {%- assign hook_offset = block.settings.hook_offset | default: 0 -%}
+        {%- assign side_media = null -%}
+        {%- assign front_media = null -%}
+
+        {%- if product != blank and product.images.size > 0 -%}
+          {%- assign side_media = product.images[0] -%}
+          {%- if product.images.size > 1 -%}
+            {%- assign front_media = product.images[1] -%}
+          {%- else -%}
+            {%- assign front_media = product.images[0] -%}
+          {%- endif -%}
+        {%- endif -%}
+
+        {%- if block.settings.custom_side_image != blank -%}
+          {%- assign side_media = block.settings.custom_side_image -%}
+        {%- endif -%}
+        {%- if block.settings.custom_front_image != blank -%}
+          {%- assign front_media = block.settings.custom_front_image -%}
+        {%- endif -%}
+
+        {%- assign item_title = product.title | default: 'Product' -%}
+        {%- assign item_url = product.url | default: '#' -%}
+
+        {%- capture side_alt -%}{{ item_title }} Side View{%- endcapture -%}
+        {%- capture front_alt -%}{{ item_title }} Front View{%- endcapture -%}
+        {%- assign fetch_prio = 'auto' -%}
+        {%- if forloop.index0 < 4 -%}
+          {%- assign fetch_prio = 'high' -%}
+        {%- endif -%}
+        {%- assign fetch_prio = 'auto' -%}
+        {%- if forloop.index0 < 4 -%}
+          {%- assign fetch_prio = 'high' -%}
+        {%- endif -%}
+
+        <a
+          href="{{ item_url }}"
+          class="cloth-item"
+          data-block-id="{{ block.id }}"
+          style="--hook-offset: {{ hook_offset }}px;"
+          {{ block.shopify_attributes }}
+        >
+          <div class="cloth-visual">
+            {%- if side_media != blank -%}
+              {{
+                side_media
+                | image_url: width: 900
+                | image_tag:
+                  class: 'cloth-img side-view',
+                  alt: side_alt,
+                  loading: 'eager',
+                  decoding: 'async',
+                  fetchpriority: fetch_prio
+              }}
+            {%- else -%}
+              {{ 'product-1' | placeholder_svg_tag: 'cloth-img side-view placeholder-svg' }}
+            {%- endif -%}
+
+            {%- if front_media != blank -%}
+              {{
+                front_media
+                | image_url: width: 900
+                | image_tag:
+                  class: 'cloth-img front-view',
+                  alt: front_alt,
+                  loading: 'eager',
+                  decoding: 'async',
+                  fetchpriority: 'auto'
+              }}
+            {%- else -%}
+              {{ 'product-2' | placeholder_svg_tag: 'cloth-img front-view placeholder-svg' }}
+            {%- endif -%}
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% comment %} ----------------------------link style and js file--------------- {% endcomment %}
+{{ 'vortex-3d-hanger-rack.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'vortex-3d-hanger-rack.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "3D Cloth Hanger Rack",
+  "tag": "div",
+  "class": "section-cloth-rack",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select product"
+        },
+        {
+          "type": "range",
+          "id": "hook_offset",
+          "label": "Hook vertical offset (px)",
+          "min": -20,
+          "max": 30,
+          "step": 1,
+          "default": 0
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_side_image",
+          "label": "Optional side view override"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_front_image",
+          "label": "Optional front view override"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "3D Cloth Hanger Rack",
+      "category": "Custom Sections",
+      "blocks": [
+        { "type": "product" },
+        { "type": "product" },
+        { "type": "product" },
+        { "type": "product" },
+        { "type": "product" },
+        { "type": "product" }
+      ]
+    }
+  ]
+}
+{% endschema %}
