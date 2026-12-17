@@ -55,7 +55,7 @@
           "type": "product",
           "settings": {
             "product": "zip-up-heavyweight-fleece",
-            "hook_offset": 11,
+            "hook_offset": 10,
             "custom_side_image": "shopify://shop_images/zipper-hoodie-side.webp",
             "custom_front_image": "shopify://shop_images/zipper-hoodie-front.webp"
           }
@@ -64,7 +64,7 @@
           "type": "product",
           "settings": {
             "product": "oversized-fleece-sweatshirt",
-            "hook_offset": 6,
+            "hook_offset": 5,
             "custom_side_image": "shopify://shop_images/over-black-side.webp",
             "custom_front_image": "shopify://shop_images/over-black-front.webp"
           }
@@ -73,7 +73,7 @@
           "type": "product",
           "settings": {
             "product": "vintage-wash-graphic-tee",
-            "hook_offset": 7,
+            "hook_offset": 6,
             "custom_side_image": "shopify://shop_images/vintage-green-side.webp",
             "custom_front_image": "shopify://shop_images/vintage-green-front.webp"
           }
