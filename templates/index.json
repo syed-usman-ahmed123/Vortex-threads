@@ -45,8 +45,10 @@
         "product_LrW76t": {
           "type": "product",
           "settings": {
-            "product": "",
-            "hook_offset": 0
+            "product": "minimalist-pocket-tee",
+            "hook_offset": 8,
+            "custom_side_image": "shopify://shop_images/pocket-side.webp",
+            "custom_front_image": "shopify://shop_images/pocket-front.webp"
           }
         },
         "product_mb9cba": {
