@@ -72,8 +72,10 @@
         "product_TmfxEw": {
           "type": "product",
           "settings": {
-            "product": "",
-            "hook_offset": 0
+            "product": "vintage-wash-graphic-tee",
+            "hook_offset": 8,
+            "custom_side_image": "shopify://shop_images/vintage-green-side.webp",
+            "custom_front_image": "shopify://shop_images/vintage-green-front.webp"
           }
         }
       },
