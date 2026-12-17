@@ -24,15 +24,6 @@
     "vortex_3d_hanger_rack_CHTfpa": {
       "type": "Vortex-3d-hanger-rack",
       "blocks": {
-        "product_dEzFwe": {
-          "type": "product",
-          "settings": {
-            "product": "aura-heavyweight-tee",
-            "hook_offset": 7,
-            "custom_side_image": "shopify://shop_images/black-shrit-side.webp",
-            "custom_front_image": "shopify://shop_images/black-shrit-front.webp"
-          }
-        },
         "product_FQBxjn": {
           "type": "product",
           "settings": {
@@ -40,6 +31,24 @@
             "hook_offset": 8,
             "custom_side_image": "shopify://shop_images/Grey_cotton_hoodie_side.webp",
             "custom_front_image": "shopify://shop_images/Grey_hoodie_front.webp"
+          }
+        },
+        "product_dEzFwe": {
+          "type": "product",
+          "settings": {
+            "product": "minimalist-pocket-tee",
+            "hook_offset": 7,
+            "custom_side_image": "shopify://shop_images/pocket-side.webp",
+            "custom_front_image": "shopify://shop_images/pocket-front.webp"
+          }
+        },
+        "product_gGCLjj": {
+          "type": "product",
+          "settings": {
+            "product": "oversized-fleece-sweatshirt",
+            "hook_offset": 5,
+            "custom_side_image": "shopify://shop_images/over-black-side.webp",
+            "custom_front_image": "shopify://shop_images/over-black-front.webp"
           }
         },
         "product_LrW76t": {
@@ -60,15 +69,6 @@
             "custom_front_image": "shopify://shop_images/zipper-hoodie-front.webp"
           }
         },
-        "product_gGCLjj": {
-          "type": "product",
-          "settings": {
-            "product": "oversized-fleece-sweatshirt",
-            "hook_offset": 5,
-            "custom_side_image": "shopify://shop_images/over-black-side.webp",
-            "custom_front_image": "shopify://shop_images/over-black-front.webp"
-          }
-        },
         "product_TmfxEw": {
           "type": "product",
           "settings": {
@@ -80,11 +80,11 @@
         }
       },
       "block_order": [
-        "product_dEzFwe",
         "product_FQBxjn",
+        "product_dEzFwe",
+        "product_gGCLjj",
         "product_LrW76t",
         "product_mb9cba",
-        "product_gGCLjj",
         "product_TmfxEw"
       ],
       "name": "3D Cloth Hanger Rack",
