@@ -63,8 +63,10 @@
         "product_gGCLjj": {
           "type": "product",
           "settings": {
-            "product": "",
-            "hook_offset": 0
+            "product": "oversized-fleece-sweatshirt",
+            "hook_offset": 6,
+            "custom_side_image": "shopify://shop_images/over-black-side.webp",
+            "custom_front_image": "shopify://shop_images/over-black-front.webp"
           }
         },
         "product_TmfxEw": {
