@@ -36,8 +36,10 @@
         "product_FQBxjn": {
           "type": "product",
           "settings": {
-            "product": "",
-            "hook_offset": 0
+            "product": "signature-heavy-pullover-hoodie",
+            "hook_offset": 8,
+            "custom_side_image": "shopify://shop_images/Grey_cotton_hoodie_side.webp",
+            "custom_front_image": "shopify://shop_images/Grey_hoodie_front.webp"
           }
         },
         "product_LrW76t": {
