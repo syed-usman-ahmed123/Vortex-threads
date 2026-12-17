@@ -21,6 +21,65 @@
         "image": "shopify://shop_images/handsome-man-in-aesthetic-oversized-t-shirt.webp"
       }
     },
+    "vortex_3d_hanger_rack_CHTfpa": {
+      "type": "Vortex-3d-hanger-rack",
+      "blocks": {
+        "product_dEzFwe": {
+          "type": "product",
+          "settings": {
+            "product": "aura-heavyweight-tee",
+            "hook_offset": 7,
+            "custom_side_image": "shopify://shop_images/black-shrit-side.webp",
+            "custom_front_image": "shopify://shop_images/black-shrit-front.webp"
+          }
+        },
+        "product_FQBxjn": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "hook_offset": 0
+          }
+        },
+        "product_LrW76t": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "hook_offset": 0
+          }
+        },
+        "product_mb9cba": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "hook_offset": 0
+          }
+        },
+        "product_gGCLjj": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "hook_offset": 0
+          }
+        },
+        "product_TmfxEw": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "hook_offset": 0
+          }
+        }
+      },
+      "block_order": [
+        "product_dEzFwe",
+        "product_FQBxjn",
+        "product_LrW76t",
+        "product_mb9cba",
+        "product_gGCLjj",
+        "product_TmfxEw"
+      ],
+      "name": "3D Cloth Hanger Rack",
+      "settings": {}
+    },
     "vortex_categories_xTyz3B": {
       "type": "vortex-categories",
       "blocks": {
@@ -192,6 +251,7 @@
   },
   "order": [
     "vortex_hero_PJWMkD",
+    "vortex_3d_hanger_rack_CHTfpa",
     "vortex_categories_xTyz3B",
     "vortex_maruqee_kgx3en",
     "vortext_product_spotlight_HXQiA6",
